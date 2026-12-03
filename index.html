@@ -287,7 +287,7 @@ projectId=p.id;
 closeProject();
 newChat();
 }
-</script>
+
 
 function selectProject(id){
 projectId=id;
@@ -631,7 +631,7 @@ if(!r.ok){
 }
 return String(d.response??d.answer??d.content??'');
 }
-</script>
+
 
 function cleanAnswer(s){
 let paragraphs=String(s||'').replace(/\[FIN\]/gi,'').trim().split(/\n\s*\n/),seen=new Set(),out=[];
@@ -865,6 +865,8 @@ if(e.key==='Enter')createProject();
 
 me=read(SESSION,null);
 if(me?.username)start();
+
+
 
 </script>
 
