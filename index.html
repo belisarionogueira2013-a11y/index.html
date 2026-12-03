@@ -1,5 +1,5 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -119,7 +119,6 @@ button{background:#25252c;color:#eee;border:1px solid #3a3a42;border-radius:9px;
 <button onclick="logout()">Cerrar sesión</button>
 </div>
 </aside>
-
 <main class="main">
 <div class="head">
 <b>Inda AI</b>
@@ -288,6 +287,7 @@ projectId=p.id;
 closeProject();
 newChat();
 }
+</script>
 
 function selectProject(id){
 projectId=id;
@@ -622,9 +622,16 @@ signal:controller.signal
 });
 
 let d=await r.json().catch(()=>({}));
-if(!r.ok)throw Error(d.error||'Error del servidor');
+if(!r.ok){
+  const detail = String(d.error || d.message || 'Error del servidor');
+  if(/cannot access ['"]?add['"]? before initialization/i.test(detail)){
+    throw Error('La API de Inda AI tiene un error interno en su servidor (variable "add" usada antes de inicializar). El HTML se conectó correctamente, pero este error debe corregirse en el Cloudflare Worker.');
+  }
+  throw Error(detail);
+}
 return String(d.response??d.answer??d.content??'');
 }
+</script>
 
 function cleanAnswer(s){
 let paragraphs=String(s||'').replace(/\[FIN\]/gi,'').trim().split(/\n\s*\n/),seen=new Set(),out=[];
